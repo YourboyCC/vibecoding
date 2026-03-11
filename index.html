@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陈宸 · 个人主页</title>
+  <style>
+    :root {
+      --bg: #f5f8ff;
+      --primary: #3b82f6;
+      --primary-soft: #e0edff;
+      --text-main: #111827;
+      --text-sub: #6b7280;
+      --card-bg: #ffffff;
+      --border-soft: #e5e7eb;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #e0f2fe 0, #f5f8ff 45%, #f9fafb 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 32px;
+    }
+
+    /* 顶部个人信息区域 */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .profile-main {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #e0f2ff, #60a5fa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 28px;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+    }
+
+    .profile-text h1 {
+      font-size: 24px;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .profile-text .tagline {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background-color: rgba(59, 130, 246, 0.08);
+      color: #1d4ed8;
+    }
+
+    .status-pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.06);
+      border: 1px solid rgba(59, 130, 246, 0.22);
+      font-size: 12px;
+      color: #1d4ed8;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+    }
+
+    /* 主体布局 */
+    .main {
+      display: grid;
+      grid-template-columns: minmax(0, 2.5fr) minmax(0, 3fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px 18px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow:
+        0 18px 40px rgba(15, 23, 42, 0.05),
+        0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 10px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .info-item-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      margin-bottom: 2px;
+    }
+
+    .info-item-value {
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .info-item-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: #4b5563;
+    }
+
+    .section-spacer {
+      height: 10px;
+    }
+
+    .question-list {
+      list-style: none;
+      font-size: 13px;
+      color: var(--text-sub);
+      padding-left: 0;
+    }
+
+    .question-list li + li {
+      margin-top: 4px;
+    }
+
+    /* 聊天区域 */
+    .chat-card {
+      display: flex;
+      flex-direction: column;
+      height: 420px;
+      max-height: 70vh;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .chat-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chat-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #bfdbfe, #60a5fa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .chat-subtitle {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .chat-hint {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .chat-window {
+      flex: 1;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, rgba(239, 246, 255, 0.8), #ffffff);
+      border: 1px solid rgba(191, 219, 254, 0.9);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      font-size: 13px;
+    }
+
+    .chat-msg {
+      max-width: 88%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .chat-msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
+      color: white;
+      border-bottom-right-radius: 2px;
+    }
+
+    .chat-msg.bot {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(209, 213, 219, 0.85);
+      border-bottom-left-radius: 2px;
+      color: var(--text-main);
+    }
+
+    .chat-input-area {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chat-input-wrapper {
+      flex: 1;
+      position: relative;
+    }
+
+    .chat-input {
+      width: 100%;
+      font-size: 13px;
+      padding: 9px 34px 9px 10px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+      background-color: rgba(255, 255, 255, 0.9);
+    }
+
+    .chat-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.4);
+      background-color: #ffffff;
+    }
+
+    .chat-input-suffix {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .chat-send-btn {
+      flex-shrink: 0;
+      border-radius: 999px;
+      border: none;
+      padding: 8px 14px;
+      font-size: 13px;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+      transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, opacity 0.08s;
+    }
+
+    .chat-send-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.35);
+    }
+
+    .chat-send-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.3);
+    }
+
+    .chat-send-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .chat-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chat-preset {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px dashed #cbd5f5;
+      background: rgba(219, 234, 254, 0.7);
+      color: #2563eb;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chat-preset:hover {
+      background: #dbeafe;
+    }
+
+    /* 页脚 */
+    .footer {
+      margin-top: 24px;
+      font-size: 11px;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    /* 响应式 */
+    @media (max-width: 768px) {
+      .page {
+        padding: 18px 14px 24px;
+      }
+
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .avatar {
+        width: 64px;
+        height: 64px;
+        font-size: 24px;
+      }
+
+      .profile-text h1 {
+        font-size: 20px;
+      }
+
+      .main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .chat-card {
+        height: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- 顶部个人信息 -->
+    <header class="header">
+      <div class="profile-main">
+        <div class="avatar">CC</div>
+        <div class="profile-text">
+          <h1>陈宸</h1>
+          <div class="tagline">一个 AI 产品初学者</div>
+          <div class="profile-tags">
+            <span class="tag">软件工程研究生</span>
+            <span class="tag">AI 应用 & Demo</span>
+            <span class="tag">知识整理</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>数字分身 · 在线</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- 左侧：个人信息 -->
+      <section>
+        <article class="card">
+          <div class="card-title">About</div>
+          <div class="info-grid">
+            <div>
+              <div class="info-item-label">身份 / 职业</div>
+              <div class="info-item-value">软件工程研究生</div>
+              <div class="info-item-sub">关注 AI 产品与应用实践</div>
+            </div>
+            <div>
+              <div class="info-item-label">最近在做</div>
+              <div class="info-item-value">搭建个人主页 & 整理作品集</div>
+              <div class="info-item-sub">尝试用 AI 做出第一个小产品</div>
+            </div>
+          </div>
+
+          <div class="section-spacer"></div>
+
+          <div>
+            <div class="info-item-label">兴趣方向</div>
+            <div class="pill-row">
+              <span class="pill">AI 产品</span>
+              <span class="pill">大模型应用</span>
+              <span class="pill">学习与知识整理</span>
+              <span class="pill">Demo / 原型</span>
+            </div>
+          </div>
+
+          <div class="section-spacer"></div>
+
+          <div>
+            <div class="info-item-label">你可能想问</div>
+            <ul class="question-list">
+              <li>你现在在做什么？</li>
+              <li>你有哪些作品或 Demo？</li>
+              <li>怎么联系你？</li>
+            </ul>
+          </div>
+        </article>
+
+        <div style="height: 12px;"></div>
+
+        <article class="card">
+          <div class="card-title">Snapshot</div>
+          <div class="info-grid">
+            <div>
+              <div class="info-item-label">当前状态</div>
+              <div class="info-item-value">AI 产品初学者</div>
+            </div>
+            <div>
+              <div class="info-item-label">希望合作方向</div>
+              <div class="info-item-value">AI 应用 / 内容整理</div>
+            </div>
+          </div>
+          <div class="section-spacer"></div>
+          <div>
+            <div class="info-item-label">联系我</div>
+            <div class="info-item-value">（这里可以放邮箱 / 微信二维码等）</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 右侧：数字分身聊天 -->
+      <section class="card chat-card">
+        <div class="chat-header">
+          <div class="chat-title-wrap">
+            <div class="chat-avatar">CC</div>
+            <div>
+              <div style="font-size:13px;font-weight:600;">陈宸 · 数字分身</div>
+              <div class="chat-subtitle">了解我、问作品、聊想法</div>
+            </div>
+          </div>
+          <div class="chat-hint">可以直接用中文随便问</div>
+        </div>
+
+        <div id="chat-window" class="chat-window">
+          <div class="chat-msg bot">
+            嗨，我是陈宸的数字分身。<br />
+            我现在是一名软件工程研究生，正在学习用 AI 做自己的小产品，也在搭建这个个人主页。<br /><br />
+            你可以从这几类问题聊起：<br />
+            · 我现在在做什么<br />
+            · 我有哪些作品 / Demo<br />
+            · 如果你想合作或联系我
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <div class="chat-input-wrapper">
+            <input
+              id="chat-input"
+              class="chat-input"
+              type="text"
+              placeholder="想问我什么？例如：你最近在做什么项目？"
+            />
+            <span class="chat-input-suffix">Enter 发送</span>
+          </div>
+          <button id="chat-send" class="chat-send-btn">
+            <span>发送</span>
+            <span>➤</span>
+          </button>
+        </div>
+
+        <div class="chat-preset-row">
+          <button class="chat-preset" data-question="你现在主要在做什么？">
+            你现在主要在做什么？
+          </button>
+          <button class="chat-preset" data-question="你最近做了哪些 AI 相关的 Demo？">
+            最近做了哪些 Demo？
+          </button>
+          <button class="chat-preset" data-question="如果想和你合作或者交流，怎么联系你？">
+            怎么联系你？
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      © <span id="year"></span> 陈宸 · Personal Space
+    </footer>
+  </div>
+
+  <script>
+    const chatWindow = document.getElementById("chat-window");
+    const chatInput = document.getElementById("chat-input");
+    const chatSend = document.getElementById("chat-send");
+    const yearSpan = document.getElementById("year");
+    yearSpan.textContent = new Date().getFullYear();
+
+    function appendMessage(text, role) {
+      const div = document.createElement("div");
+      div.className = "chat-msg " + role;
+      div.innerHTML = text
+        .replace(/\\n/g, "<br />")
+        .replace(/·/g, "·&nbsp;");
+      chatWindow.appendChild(div);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function replyLogic(question) {
+      const q = question.toLowerCase();
+
+      if (q.includes("在做什么") || q.includes("最近在做") || q.includes("doing")) {
+        return (
+          "现在我主要在做两件事：\\n" +
+          "1）搭建自己的个人主页，把经历和作品用更清晰的方式整理出来；\\n" +
+          "2）用大模型做一些小的 AI 应用 Demo，练习从想法到可用产品的全过程。"
+        );
+      }
+
+      if (q.includes("作品") || q.includes("demo") || q.includes("项目")) {
+        return (
+          "目前我在慢慢积累一些和 AI 应用相关的小项目，比如：\\n" +
+          "· 个人主页 + 数字分身这样的展示型 Demo；\\n" +
+          "· 围绕“知识整理”和“内容表达”的小工具想法。\\n" +
+          "后面整理好会放在这个主页里，方便你一眼看到。"
+        );
+      }
+
+      if (q.includes("联系") || q.includes("合作") || q.includes("联系你") || q.includes("wechat")) {
+        return (
+          "如果你有想法想一起聊聊，可以：\\n" +
+          "· 先告诉我你是做什么的、对什么方向感兴趣；\\n" +
+          "· 简单说说你想聊/想合作的点。\\n" +
+          "后面我会在主页里补充更明确的邮箱或微信等联系方式。"
+        );
+      }
+
+      if (q.includes("方向") || q.includes("擅长") || q.includes("关注")) {
+        return (
+          "我比较关注的方向是：\\n" +
+          "· 如何把抽象的想法，变成看得见的 AI 小产品；\\n" +
+          "· 用大模型做“内容表达”和“知识整理”；\\n" +
+          "· 让复杂的东西，被更清楚地呈现出来。"
+        );
+      }
+
+      if (q.includes("身份") || q.includes("专业") || q.includes("背景")) {
+        return (
+          "我目前是一名软件工程方向的研究生。\\n" +
+          "技术背景会帮我更系统地理解产品背后的实现，也更方便和工程、落地相关的合作。"
+        );
+      }
+
+      return (
+        "这是个好问题，我也在一点点探索。\\n" +
+        "目前可以先理解为：我是一个在读的软件工程研究生，正在用 AI 做一些小而具体的产品尝试，" +
+        "同时整理自己的作品和思考。如果你方便，可以多说一点你的背景和关注点，我会更有针对性地回答你。"
+      );
+    }
+
+    function handleSend(text) {
+      const value = (text ?? chatInput.value).trim();
+      if (!value) return;
+
+      appendMessage(value, "user");
+      chatInput.value = "";
+      chatInput.focus();
+      chatSend.disabled = true;
+
+      setTimeout(() => {
+        const answer = replyLogic(value);
+        appendMessage(answer, "bot");
+        chatSend.disabled = false;
+      }, 400);
+    }
+
+    chatSend.addEventListener("click", () => handleSend());
+
+    chatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.isComposing) {
+        e.preventDefault();
+        handleSend();
+      }
+    });
+
+    document.querySelectorAll(".chat-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const q = btn.getAttribute("data-question") || "";
+        handleSend(q);
+      });
+    });
+  </script>
+</body>
+</html>
+
